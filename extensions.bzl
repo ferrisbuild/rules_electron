@@ -1,10 +1,10 @@
 """Module extensions for the hermetic Electron caches and packaging toolsets.
 
-    builder_tools = use_extension("@rules_electron//:extensions.bzl", "builder_tools")
+    builder_tools = use_extension("@ferris_rules_electron//:extensions.bzl", "builder_tools")
     builder_tools.builder()
     use_repo(builder_tools, "electron_builder_tools")
 
-    caches = use_extension("@rules_electron//:extensions.bzl", "electron_caches")
+    caches = use_extension("@ferris_rules_electron//:extensions.bzl", "electron_caches")
     caches.cache(
         package_json = "//:package.json",
         platforms = {"linux": ["x64"], "macos": ["arm64"]},

@@ -1,5 +1,5 @@
 {
-  "homepage": "https://github.com/itstar-tech/rules_electron",
+  "homepage": "https://github.com/ferrisbuild/rules_electron",
   "maintainers": [
     {
       "email": "xangcastle@gmail.com",
@@ -9,7 +9,7 @@
     }
   ],
   "repository": [
-    "github:itstar-tech/rules_electron"
+    "github:ferrisbuild/rules_electron"
   ],
   "versions": [],
   "yanked_versions": {}

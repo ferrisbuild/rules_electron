@@ -1,25 +1,26 @@
 # rules_electron
 
-[![BCR](https://img.shields.io/badge/BCR-rules__electron-14B8A6?style=flat-square&labelColor=1B1240)](https://registry.bazel.build/modules/rules_electron)
-[![CI](https://img.shields.io/github/actions/workflow/status/itstar-tech/rules_electron/ci.yml?branch=main&style=flat-square&label=CI&labelColor=1B1240&color=5EEAD4)](https://github.com/itstar-tech/rules_electron/actions/workflows/ci.yml)
-[![Bazel](https://img.shields.io/badge/Bazel-%3E%3D8.0.0-BE49F0?style=flat-square&labelColor=1B1240)](https://bazel.build/)
-[![License](https://img.shields.io/badge/License-Apache--2.0-14B8A6?style=flat-square&labelColor=1B1240)](LICENSE)
+[![FerrisBuild](https://img.shields.io/badge/FerrisBuild-OSS-F54900?style=flat-square)](https://github.com/ferrisbuild)
+[![BCR](https://img.shields.io/badge/BCR-ferris__rules__electron-F54900?style=flat-square)](https://registry.bazel.build/modules/ferris_rules_electron)
+[![CI](https://img.shields.io/github/actions/workflow/status/ferrisbuild/rules_electron/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/ferrisbuild/rules_electron/actions/workflows/ci.yml)
+[![Bazel](https://img.shields.io/badge/Bazel-%3E%3D8.0.0-F54900?style=flat-square)](https://bazel.build/)
+[![License](https://img.shields.io/badge/License-Apache--2.0-F54900?style=flat-square)](LICENSE)
 
-Hermetic Bazel rules (bzlmod) for packaging and running Electron applications with `electron-builder` and `block-network`.
+Hermetic Bazel rules (bzlmod) for packaging and running Electron applications with `electron-builder` and `block-network`. Published to the Bazel Central Registry as `ferris_rules_electron` and maintained by [FerrisBuild](https://ferris.build).
 
 ## Quickstart (Bzlmod)
 
 ```starlark
 # MODULE.bazel
-bazel_dep(name = "rules_electron", version = "0.1.0")
+bazel_dep(name = "ferris_rules_electron", version = "0.1.0")
 bazel_dep(name = "aspect_rules_js", version = "3.1.2")
 bazel_dep(name = "platforms", version = "0.0.11")
 
-builder_tools = use_extension("@rules_electron//:extensions.bzl", "builder_tools")
+builder_tools = use_extension("@ferris_rules_electron//:extensions.bzl", "builder_tools")
 builder_tools.builder()
 use_repo(builder_tools, "electron_builder_tools")
 
-caches = use_extension("@rules_electron//:extensions.bzl", "electron_caches")
+caches = use_extension("@ferris_rules_electron//:extensions.bzl", "electron_caches")
 caches.cache(package_json = "//:package.json", platforms = {"linux": ["x64", "arm64"], "macos": ["x64", "arm64"]})
 use_repo(caches, "electron_cache_v37_6_1")
 ```
@@ -29,7 +30,7 @@ use_repo(caches, "electron_cache_v37_6_1")
 ```starlark
 # BUILD.bazel
 load("@npm//:defs.bzl", "npm_link_all_packages")
-load("@rules_electron//:defs.bzl", "electron_app")
+load("@ferris_rules_electron//:defs.bzl", "electron_app")
 
 npm_link_all_packages(name = "node_modules")
 
@@ -80,7 +81,7 @@ Requirements:
 
 ### HMR with a dev server
 
-Staged bundles are a snapshot: an edit needs another `bazel run`. With `dev_server` the renderer is served live instead. The attribute takes any executable that serves the renderer with HMR: a [rules_vite](https://github.com/itstar-tech/rules_vite) `vite_run` target is the natural fit, since it runs Vite against the real workspace tree:
+Staged bundles are a snapshot: an edit needs another `bazel run`. With `dev_server` the renderer is served live instead. The attribute takes any executable that serves the renderer with HMR: a [rules_vite](https://github.com/ferrisbuild/rules_vite) `vite_run` target is the natural fit, since it runs Vite against the real workspace tree:
 
 ```starlark
 load("@rules_vite//:defs.bzl", "vite_run")
@@ -119,7 +120,7 @@ Pin the port (`--strictPort`) so `dev_server_url` stays truthful: with Vite's de
 
 ## Common errors and fixes
 
-- **`electron_app(...): target ... requires packaging toolsets`**: targets like `appimage`, `dmg`, `nsis`, or `portable` require `builder_tools`. Declare `builder_tools = use_extension("@rules_electron//:extensions.bzl", "builder_tools")`, call `builder_tools.builder()`, `use_repo(builder_tools, "electron_builder_tools")`, and pass `builder_tools = "@electron_builder_tools"` to `electron_app()`.
+- **`electron_app(...): target ... requires packaging toolsets`**: targets like `appimage`, `dmg`, `nsis`, or `portable` require `builder_tools`. Declare `builder_tools = use_extension("@ferris_rules_electron//:extensions.bzl", "builder_tools")`, call `builder_tools.builder()`, `use_repo(builder_tools, "electron_builder_tools")`, and pass `builder_tools = "@electron_builder_tools"` to `electron_app()`.
 - **Network error / `block-network` during `ElectronBuilder`**: `electron-builder` tried to download Electron or a toolset because `electron_cache` or `builder_tools` was omitted or missing the target platform/arch. Add the platform and arch to `caches.cache(package_json = "//:package.json", platforms = {...})` in `MODULE.bazel` and pass `electron_cache = "@electron_cache_v<major>_<minor>_<patch>"`.
 - **`packager: 7za required` / `7zip-bin not resolvable`**: add `7zip-bin` to `devDependencies` in `package.json`, regenerate `pnpm-lock.yaml`, and ensure `node_modules = ":node_modules"` is passed to `electron_app()`.
 - **macOS `dmg`/`mas`/`pkg` skipped or failing on Linux**: disk-image and Apple signing targets set `target_compatible_with = ["@platforms//os:macos"]` and waive the sandbox to mount DMG volumes and invoke host Xcode signing tools. Use `mac:zip` or `mac:tar.gz` to package macOS archives on Linux (signed ad hoc with `rcodesign`).

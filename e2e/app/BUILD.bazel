@@ -1,6 +1,6 @@
 load("@bazel_skylib//rules:build_test.bzl", "build_test")
+load("@ferris_rules_electron//:defs.bzl", "electron_app", "electron_dev")
 load("@npm//:defs.bzl", "npm_link_all_packages")
-load("@rules_electron//:defs.bzl", "electron_app", "electron_dev")
 load(":runner_tools.bzl", "RUNNER_TOOLS")
 
 npm_link_all_packages(name = "node_modules")

@@ -5,7 +5,7 @@
 ## Install (MODULE.bazel)
 
 ```starlark
-bazel_dep(name = "rules_electron", version = "0.1.0")
+bazel_dep(name = "ferris_rules_electron", version = "0.1.0")
 bazel_dep(name = "aspect_rules_js", version = "3.1.2")
 bazel_dep(name = "rules_nodejs", version = "6.7.4")
 bazel_dep(name = "platforms", version = "0.0.11")
@@ -22,11 +22,11 @@ npm.npm_translate_lock(
 )
 use_repo(npm, "npm")
 
-builder_tools = use_extension("@rules_electron//:extensions.bzl", "builder_tools")
+builder_tools = use_extension("@ferris_rules_electron//:extensions.bzl", "builder_tools")
 builder_tools.builder()
 use_repo(builder_tools, "electron_builder_tools")
 
-caches = use_extension("@rules_electron//:extensions.bzl", "electron_caches")
+caches = use_extension("@ferris_rules_electron//:extensions.bzl", "electron_caches")
 caches.cache(
     package_json = "//:package.json",
     platforms = {
@@ -46,7 +46,7 @@ Notes:
 
 ```starlark
 load("@npm//:defs.bzl", "npm_link_all_packages")
-load("@rules_electron//:defs.bzl", "electron_app")
+load("@ferris_rules_electron//:defs.bzl", "electron_app")
 
 npm_link_all_packages(name = "node_modules")
 
@@ -64,7 +64,7 @@ electron_app(
 )
 ```
 
-## Public Rules (`@rules_electron//:defs.bzl`)
+## Public Rules (`@ferris_rules_electron//:defs.bzl`)
 
 | Rule / Macro | Purpose | Key Attributes |
 | --- | --- | --- |
@@ -82,7 +82,7 @@ electron_app(
 - `//:my.package.<platform>`: filegroup for `linux`, `macos`, or `windows`.
 - `//:my.package`: aggregate of Linux, Windows, and host-independent macOS archives (`mac:zip`, `mac:tar.gz`).
 
-## Module Extensions (`@rules_electron//:extensions.bzl`)
+## Module Extensions (`@ferris_rules_electron//:extensions.bzl`)
 
 - `electron_caches`: reads `electron` version from `package_json`, verifies release zips via `SHASUMS256.txt`, exposes `@electron_cache_vX_Y_Z//:zip_<platform>_<arch>` (`linux`, `macos`, `windows`). Optional `mirror` and `shasums_sha256` for air-gapped mirrors.
 - `builder_tools`: exposes `@electron_builder_tools` with SHA-256-pinned `appimage`, `win_code_sign`, `nsis`, `nsis_resources`, `dmgbuild_arm64`, `dmgbuild_x86_64`.
@@ -121,4 +121,5 @@ electron_app(
 
 - API reference: `docs/api/defs.md`
 - Complete example: `e2e/app/`
-- Repository: https://github.com/itstar-tech/rules_electron
+- Repository: https://github.com/ferrisbuild/rules_electron
+- Maintained by FerrisBuild: https://ferris.build

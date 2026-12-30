@@ -7,7 +7,7 @@ Public API of rules_electron.
 ## electron_builder
 
 <pre>
-load("@rules_electron//:defs.bzl", "electron_builder")
+load("@ferris_rules_electron//:defs.bzl", "electron_builder")
 
 electron_builder(<a href="#electron_builder-name">name</a>, <a href="#electron_builder-resources">resources</a>, <a href="#electron_builder-app_main">app_main</a>, <a href="#electron_builder-arch">arch</a>, <a href="#electron_builder-builder_cache">builder_cache</a>, <a href="#electron_builder-bundles">bundles</a>, <a href="#electron_builder-codesign">codesign</a>, <a href="#electron_builder-config">config</a>,
                  <a href="#electron_builder-electron_cache">electron_cache</a>, <a href="#electron_builder-extra_env">extra_env</a>, <a href="#electron_builder-native_addons">native_addons</a>, <a href="#electron_builder-node_modules">node_modules</a>, <a href="#electron_builder-package_json">package_json</a>,
@@ -49,7 +49,7 @@ electron_builder(<a href="#electron_builder-name">name</a>, <a href="#electron_b
 ## node_addon
 
 <pre>
-load("@rules_electron//:defs.bzl", "node_addon")
+load("@ferris_rules_electron//:defs.bzl", "node_addon")
 
 node_addon(<a href="#node_addon-name">name</a>, <a href="#node_addon-srcs">srcs</a>, <a href="#node_addon-arch">arch</a>, <a href="#node_addon-defines">defines</a>, <a href="#node_addon-frameworks">frameworks</a>, <a href="#node_addon-includes">includes</a>, <a href="#node_addon-module_name">module_name</a>, <a href="#node_addon-node_headers">node_headers</a>,
            <a href="#node_addon-weak_frameworks">weak_frameworks</a>)
@@ -78,7 +78,7 @@ node_addon(<a href="#node_addon-name">name</a>, <a href="#node_addon-srcs">srcs<
 ## electron_app
 
 <pre>
-load("@rules_electron//:defs.bzl", "electron_app")
+load("@ferris_rules_electron//:defs.bzl", "electron_app")
 
 electron_app(<a href="#electron_app-name">name</a>, <a href="#electron_app-node_modules">node_modules</a>, <a href="#electron_app-package_json">package_json</a>, <a href="#electron_app-electron_builder_config">electron_builder_config</a>, <a href="#electron_app-bundles">bundles</a>, <a href="#electron_app-renderer">renderer</a>,
              <a href="#electron_app-renderer_subdir">renderer_subdir</a>, <a href="#electron_app-renderer_entrypoints">renderer_entrypoints</a>, <a href="#electron_app-app_main">app_main</a>, <a href="#electron_app-runner_tools">runner_tools</a>, <a href="#electron_app-scripts">scripts</a>, <a href="#electron_app-resources">resources</a>, <a href="#electron_app-env">env</a>,
@@ -128,7 +128,7 @@ Creates all targets for an Electron application.
 ## electron_dev
 
 <pre>
-load("@rules_electron//:defs.bzl", "electron_dev")
+load("@ferris_rules_electron//:defs.bzl", "electron_dev")
 
 electron_dev(<a href="#electron_dev-name">name</a>, <a href="#electron_dev-bundles">bundles</a>, <a href="#electron_dev-package_json">package_json</a>, <a href="#electron_dev-electron_zip">electron_zip</a>, <a href="#electron_dev-node_modules">node_modules</a>, <a href="#electron_dev-native_addons">native_addons</a>,
              <a href="#electron_dev-packaged_node_modules">packaged_node_modules</a>, <a href="#electron_dev-bundle_dest">bundle_dest</a>, <a href="#electron_dev-renderer">renderer</a>, <a href="#electron_dev-renderer_subdir">renderer_subdir</a>, <a href="#electron_dev-app_main">app_main</a>, <a href="#electron_dev-dev_server">dev_server</a>,
