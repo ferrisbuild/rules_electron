@@ -14,6 +14,6 @@ cat <<EOF
 Add to your \`MODULE.bazel\` file:
 
 \`\`\`starlark
-bazel_dep(name = "rules_electron", version = "${TAG#v}")
+bazel_dep(name = "ferris_rules_electron", version = "${TAG#v}")
 \`\`\`
 EOF

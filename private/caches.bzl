@@ -52,7 +52,7 @@ def _read_electron_version(package_json_content, package_json_label):
     fail(
         "electron_caches: no 'electron' dependency found in %s.\n" % package_json_label +
         'Add "electron": "<version>" to dependencies or devDependencies, then declare in MODULE.bazel:\n' +
-        '  caches = use_extension("@rules_electron//:extensions.bzl", "electron_caches")\n' +
+        '  caches = use_extension("@ferris_rules_electron//:extensions.bzl", "electron_caches")\n' +
         '  caches.cache(package_json = "//:package.json", platforms = {"linux": ["x64"], "macos": ["arm64"]})\n' +
         '  use_repo(caches, "electron_cache_v<major>_<minor>_<patch>")',
     )
@@ -119,7 +119,7 @@ def _shasum_for(shasums_content, filename):
     fail(
         "electron_caches: %s not found in SHASUMS256.txt.\n" % filename +
         "Verify the electron version in package.json and your platforms map in MODULE.bazel, e.g.:\n" +
-        '  caches = use_extension("@rules_electron//:extensions.bzl", "electron_caches")\n' +
+        '  caches = use_extension("@ferris_rules_electron//:extensions.bzl", "electron_caches")\n' +
         '  caches.cache(package_json = "//:package.json", platforms = {"linux": ["x64"], "macos": ["arm64"]})',
     )
 
@@ -209,7 +209,7 @@ def _node_headers_impl(rctx):
                 ", ".join(sorted(_HEADERS_SHAS.keys())),
             ) +
             "Pass the SHA-256 of node-v%s-headers.tar.gz in MODULE.bazel:\n" % rctx.attr.version +
-            '  node_headers = use_repo_rule("@rules_electron//:extensions.bzl", "node_headers")\n' +
+            '  node_headers = use_repo_rule("@ferris_rules_electron//:extensions.bzl", "node_headers")\n' +
             '  node_headers(name = "electron_node_headers", version = "%s", sha256 = "<sha256>")' % rctx.attr.version,
         )
     rctx.download_and_extract(

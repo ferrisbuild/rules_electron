@@ -3,7 +3,7 @@ module(
     version = "0.1.0",
 )
 
-bazel_dep(name = "rules_electron", version = "0.1.0")
+bazel_dep(name = "ferris_rules_electron", version = "0.0.0")
 bazel_dep(name = "aspect_rules_js", version = "3.1.2")
 
 bazel_dep(name = "bazel_skylib", version = "1.9.0", dev_dependency = True)
@@ -12,7 +12,7 @@ bazel_dep(name = "platforms", version = "0.0.11")
 bazel_dep(name = "rules_nodejs", version = "6.7.4")
 
 local_path_override(
-    module_name = "rules_electron",
+    module_name = "ferris_rules_electron",
     path = "../..",
 )
 
@@ -28,11 +28,11 @@ npm.npm_translate_lock(
 )
 use_repo(npm, "npm")
 
-builder_tools = use_extension("@rules_electron//:extensions.bzl", "builder_tools")
+builder_tools = use_extension("@ferris_rules_electron//:extensions.bzl", "builder_tools")
 builder_tools.builder()
 use_repo(builder_tools, "electron_builder_tools")
 
-caches = use_extension("@rules_electron//:extensions.bzl", "electron_caches")
+caches = use_extension("@ferris_rules_electron//:extensions.bzl", "electron_caches")
 caches.cache(
     package_json = "//:package.json",
     platforms = {
@@ -48,7 +48,7 @@ caches.cache(
 )
 use_repo(caches, "electron_cache_v37_6_1")
 
-node_headers = use_repo_rule("@rules_electron//:extensions.bzl", "node_headers")
+node_headers = use_repo_rule("@ferris_rules_electron//:extensions.bzl", "node_headers")
 
 node_headers(
     name = "electron_node_headers",

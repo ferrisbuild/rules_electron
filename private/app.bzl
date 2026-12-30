@@ -276,7 +276,7 @@ def electron_app(
                     ", ".join(required_tools),
                 ) +
                 "Add to MODULE.bazel:\n" +
-                '  builder_tools = use_extension("@rules_electron//:extensions.bzl", "builder_tools")\n' +
+                '  builder_tools = use_extension("@ferris_rules_electron//:extensions.bzl", "builder_tools")\n' +
                 "  builder_tools.builder()\n" +
                 '  use_repo(builder_tools, "electron_builder_tools")\n' +
                 'Then pass builder_tools = "@electron_builder_tools" to electron_app().',

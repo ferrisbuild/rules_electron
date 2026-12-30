@@ -16,7 +16,7 @@
     "e2e/app/MODULE.bazel.lock"
   ],
   "rules": [
-    "Always use bzlmod with bazel_dep(name = \"rules_electron\", version = \"0.1.0\") and Bazel >= 8.0.0.",
+    "Always use bzlmod with bazel_dep(name = \"ferris_rules_electron\", version = \"0.1.0\") and Bazel >= 8.0.0.",
     "Always declare builder_tools and electron_caches extensions in MODULE.bazel for offline packaging.",
     "Always include 7zip-bin, electron, and electron-builder in package.json devDependencies."
   ]
