@@ -91,7 +91,7 @@ electron_app(
 ## HMR with rules_vite
 
 ```starlark
-load("@rules_vite//:defs.bzl", "vite_run")
+load("@ferris_rules_vite//:defs.bzl", "vite_run")
 
 vite_run(
     name = "renderer.dev",

@@ -71,7 +71,7 @@ Key rules:
 Pass a `vite_run` target as `dev_server` with `--strictPort`:
 
 ```starlark
-load("@rules_vite//:defs.bzl", "vite_run")
+load("@ferris_rules_vite//:defs.bzl", "vite_run")
 
 vite_run(
     name = "renderer.dev",

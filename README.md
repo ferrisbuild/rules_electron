@@ -84,7 +84,7 @@ Requirements:
 Staged bundles are a snapshot: an edit needs another `bazel run`. With `dev_server` the renderer is served live instead. The attribute takes any executable that serves the renderer with HMR: a [rules_vite](https://github.com/ferrisbuild/rules_vite) `vite_run` target is the natural fit, since it runs Vite against the real workspace tree:
 
 ```starlark
-load("@rules_vite//:defs.bzl", "vite_run")
+load("@ferris_rules_vite//:defs.bzl", "vite_run")
 
 vite_run(
     name = "renderer.dev",
